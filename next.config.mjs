@@ -1,0 +1,25 @@
+/** @type {import("next").NextConfig} */
+const basePath = (process.env.NEXT_BASE_PATH || "").trim();
+const normalizedBasePath =
+  basePath && basePath !== "/"
+    ? (basePath.startsWith("/") ? basePath : `/${basePath}`).replace(/\/+$/, "")
+    : "";
+
+const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  ...(normalizedBasePath
+    ? {
+        // Useful for GitHub Pages or any hosting under a subpath, e.g. /my-site
+        basePath: normalizedBasePath,
+        assetPrefix: normalizedBasePath
+      }
+    : {}),
+  reactStrictMode: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    unoptimized: true
+  }
+};
+
+export default nextConfig;
